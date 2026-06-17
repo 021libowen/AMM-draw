@@ -1,0 +1,13 @@
+# 用于在 Linux 容器内打出离线部署包（better-sqlite3 需在本机架构编译）
+FROM node:20-bookworm
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends python3 make g++ ca-certificates tar xz-utils \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+
+# 默认打 linux-x64 离线包；可通过 docker run -e AMM_TARGET_PLATFORM=... 覆盖
+ENV AMM_TARGET_PLATFORM=linux-x64
+
+CMD ["bash", "-lc", "npm ci && npm run package:offline"]

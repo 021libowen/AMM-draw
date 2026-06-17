@@ -1,0 +1,12 @@
+{
+  "name": "amm-map-server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "better-sqlite3-multiple-ciphers": "latest",
+    "cors": "latest",
+    "dotenv": "latest",
+    "express": "latest",
+    "oracledb": "latest"
+  }
+}
